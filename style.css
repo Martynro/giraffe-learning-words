@@ -19,3 +19,10 @@ main.intro{max-width:480px;padding:24px 18px calc(24px + env(safe-area-inset-bot
 #demoSave{margin-top:14px}
 
 .backup-icon{font-size:64px;text-align:center;padding:8px}
+
+.language-badge{display:inline-block;background:#eaf2ff;color:#194b82;margin:5px 0}
+.language-checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:4px 12px}
+.language-checks .checkrow{margin:5px 0}
+.clue-types{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.clue-types button.selected-clue{background:#1768d2;color:white}
+#wordsLang,#statsLang{margin-bottom:14px}

@@ -1,5 +1,5 @@
-const CACHE='giraffe-web-v8';
-const FILES=['./','./index.html','./style.css?v=8','./app.js?v=8','./manifest.json'];
+const CACHE='giraffe-web-v9';
+const FILES=['./','./index.html','./style.css?v=9','./app.js?v=9','./manifest.json'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(Promise.all([caches.keys().then(keys=>Promise.all(keys.filter(key=>/^giraffe-web-v[0-9]+$/.test(key)&&key!==CACHE).map(key=>caches.delete(key)))),self.clients.claim()])));
 self.addEventListener('fetch',event=>{
