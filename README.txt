@@ -1,8 +1,7 @@
-Giraffe Learning Words — initial browser port
-
-Open index.html in a browser for local testing. For offline PWA installation, host the folder on an HTTPS website.
-This is an initial working port, NOT a fully faithful 1:1 migration. Features such as audio, full SwiftUI screen flows, settings, and some training validation remain to be ported and verified.
-Local storage is per browser/device. Export JSON regularly.
-Do not remove the existing iOS app if it contains data.
-
-Version 2: additional original iOS settings (input mode placeholder, training selection, auto-next preference, audio preference, transcription visibility). Existing localStorage key unchanged. Audio recording and voice input are not yet implemented.
+Giraffe Learning Words web v6
+Your words. Your way.
+Clue replaces Explanation in the interface. Clues can be definitions, translations, synonyms, associations or sentences with a missing word.
+The first-use introduction appears when the word list is empty.
+Training, speech, archive, statistics, settings and JSON format remain unchanged from v5.
+Back up words via Settings > Export words before updating. Upload ALL files to the root of the same GitHub repository, replacing existing files. Keep the same URL and browser installation.
+Speech recognition support varies by browser and may require internet. Recorded audio from native app is not migrated.
