@@ -1,4 +1,4 @@
-Giraffe Learning Words web v9
+Giraffe Learning Words web v10
 Your words. Your way.
 Clue replaces Explanation in the interface. Clues can be definitions, translations, synonyms, associations or sentences with a missing word.
 New users see three onboarding screens and an isolated hesitate demo. Existing users can replay it in Settings > View introduction and demo. Demo data is never added to the personal word list.
@@ -8,4 +8,4 @@ Speech recognition support varies by browser and may require internet. Recorded 
 
 A browser backup introduction appears after the demo or when skipping the introduction. Export/import is backward compatible.
 
-Demo contains seven switchable clue types.
+Demo contains eight switchable clue types, including a separate Cross-language example.
