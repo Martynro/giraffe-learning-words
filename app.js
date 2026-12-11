@@ -56,9 +56,9 @@ const introPages=[
  {icon:'💬',title:'Guess it. Use it.',body:'Start with your clue. Guess the word. Use it in your own context.'}
 ];
 const DEMO_CLUES=[['Definition','To pause before doing something because you are uncertain.'],['Translation','Русский: колебаться, медлить.'],['Cross-language','Português: hesitar.'],['Synonym','Waver, falter, be reluctant.'],['Opposite','Act without delay or doubt.'],['Context',"Don't _____ to ask for help."],['Association','Standing in front of two doors, unable to decide which one to open.'],['Your own clue','']];
-let demoKind=0,demoAnswer='',demoCustom='';
+
 let introStage=0;
-function startIntro(){introStage=0;demoKind=0;demoAnswer='';demoCustom='';showIntro()}
+function startIntro(){introStage=0;showIntro()}
 function closeIntro(){
  localStorage.setItem(INTRO_KEY,'done');
  document.getElementById('tabs').hidden=false;
@@ -70,26 +70,28 @@ function showIntro(){
  app.classList.add('intro');
  if(introStage<3){
   const page=introPages[introStage];
-  app.innerHTML=`<section class="intro-card"><p class="muted">Giraffe Learning Words · ${introStage+1} / 3</p><div class="intro-icon" aria-hidden="true">${page.icon}</div><h1>${page.title}</h1><p>${page.body}</p><p class="intro-dots" aria-label="Screen ${introStage+1} of 3">${introPages.map((_,i)=>i===introStage?'●':'○').join(' ')}</p><button id="introNext" class="primary">${introStage===2?'Try the demo':'Continue'}</button><div class="actions intro-actions">${introStage>0?'<button id="introBack">Back</button>':''}<button id="introSkip">Skip introduction</button></div></section>`;
+  app.innerHTML=`<section class="intro-card"><p class="muted">Giraffe Learning Words · ${introStage+1} / 3</p><div class="intro-icon" aria-hidden="true">${page.icon}</div><h1>${page.title}</h1><p>${page.body}</p>${introStage===0?'<p class="brand-line">Chew on words. Little by little. Day by day.</p>':''}<p class="intro-dots" aria-label="Screen ${introStage+1} of 3">${introPages.map((_,i)=>i===introStage?'●':'○').join(' ')}</p><button id="introNext" class="primary">Continue</button><div class="actions intro-actions">${introStage>0?'<button id="introBack">Back</button>':''}<button id="introSkip">Skip introduction</button></div></section>`;
   document.getElementById('introNext').onclick=()=>{introStage++;showIntro()};
   const back=document.getElementById('introBack');if(back)back.onclick=()=>{introStage--;showIntro()};
-  document.getElementById('introSkip').onclick=()=>{introStage=6;showIntro()};
+  document.getElementById('introSkip').onclick=()=>{introStage=7;showIntro()};
  }else if(introStage===3){
-  app.innerHTML=`<section class="intro-card"><div class="row"><span class="badge">DEMO</span><span class="muted">Step 1 of 2</span></div><h1>Guess the word</h1><p class="badge language-badge">English</p><p>Choose a clue that works for you.</p><div class="clue-types">${DEMO_CLUES.map(([name],i)=>`<button type="button" class="small ${i===demoKind?'selected-clue':''}" data-demo-kind="${i}" aria-pressed="${i===demoKind}">${name}</button>`).join('')}</div><div class="demo-clue"><p class="muted">${DEMO_CLUES[demoKind][0]}</p>${demoKind===DEMO_CLUES.length-1?`<textarea id="demoCustom" placeholder="Create your own clue">${esc(demoCustom)}</textarea>`:`<h2>${esc(DEMO_CLUES[demoKind][1])}</h2>`}</div><form id="demoGuess"><label for="demoAnswer">Which word comes to mind?</label><input id="demoAnswer" value="${esc(demoAnswer)}" placeholder="Your guess" autocomplete="off" required><p id="demoFeedback" role="status"></p><button class="primary">Guess</button></form><button class="intro-secondary" id="demoReveal">Reveal the word</button></section>`;
-  app.querySelectorAll('[data-demo-kind]').forEach(b=>b.onclick=()=>{demoAnswer=document.getElementById('demoAnswer').value;demoKind=Number(b.dataset.demoKind);showIntro()});
-  const custom=document.getElementById('demoCustom');if(custom)custom.oninput=()=>{demoCustom=custom.value};
-  const advance=()=>{introStage=4;showIntro()};
+  app.innerHTML=`<section class="intro-card"><h1>Any clue. Your choice.</h1><p>Create a clue that helps <strong>you</strong> remember the word.</p><p class="muted">Examples for the English word <strong>hesitate</strong>:</p><dl class="clue-examples">${DEMO_CLUES.slice(0,-1).map(([name,value])=>`<dt>${esc(name)}</dt><dd>${esc(value)}</dd>`).join('')}</dl><p>Use any of these, combine them or create your own clue. Just write it in the Clue field when adding a word.</p><button id="examplesNext" class="primary">Try the demo</button><button id="examplesBack" class="intro-secondary">Back</button></section>`;
+  document.getElementById('examplesNext').onclick=()=>{introStage=4;showIntro()};
+  document.getElementById('examplesBack').onclick=()=>{introStage=2;showIntro()};
+ }else if(introStage===4){
+  app.innerHTML=`<section class="intro-card"><div class="row"><span class="badge">DEMO</span><span class="muted">Step 1 of 2</span></div><h1>Guess the word</h1><p class="badge language-badge">English</p><div class="demo-clue"><p class="muted">Clue</p><h2>${esc(DEMO_CLUES[0][1])}</h2></div><form id="demoGuess"><label for="demoAnswer">Which word comes to mind?</label><input id="demoAnswer" placeholder="Your guess" autocomplete="off" required><p id="demoFeedback" role="status"></p><button class="primary">Guess</button></form><button class="intro-secondary" id="demoReveal">Reveal the word</button></section>`;
+  const advance=()=>{introStage=5;showIntro()};
   document.getElementById('demoGuess').onsubmit=e=>{e.preventDefault();if(normalize(document.getElementById('demoAnswer').value)==='hesitate')advance();else document.getElementById('demoFeedback').textContent='Not quite. Try again!'};
   document.getElementById('demoReveal').onclick=advance;
- }else if(introStage===4){
+ }else if(introStage===5){
   app.innerHTML=`<section class="intro-card"><div class="row"><span class="badge">DEMO</span><span class="muted">Step 2 of 2</span></div><h1>Use the word</h1><div class="demo-clue"><h2>hesitate</h2><p class="muted">verb</p></div><p>Use the word in your own context.</p><form id="demoCreation"><label for="demoSentence">Your sentence</label><textarea id="demoSentence" placeholder="Write your sentence" required></textarea><button id="demoSave" class="primary" disabled>Save and continue</button></form></section>`;
   const sentence=document.getElementById('demoSentence'),save=document.getElementById('demoSave');
   sentence.oninput=()=>{save.disabled=!sentence.value.trim()};
-  document.getElementById('demoCreation').onsubmit=e=>{e.preventDefault();if(sentence.value.trim()){introStage=5;showIntro()}};
- }else if(introStage===5){
+  document.getElementById('demoCreation').onsubmit=e=>{e.preventDefault();if(sentence.value.trim()){introStage=6;showIntro()}};
+ }else if(introStage===6){
   app.innerHTML=`<section class="intro-card"><span class="badge">DEMO COMPLETE</span><div class="intro-icon" aria-hidden="true">🦒</div><h1>You're ready!</h1><p>You've completed your first word. Now it's time for your own words.</p><button id="introFinish" class="primary">Continue</button><button id="introReplay" class="intro-secondary">Try demo again</button></section>`;
-  document.getElementById('introFinish').onclick=()=>{introStage=6;showIntro()};
-  document.getElementById('introReplay').onclick=()=>{introStage=3;demoKind=0;demoAnswer='';demoCustom='';showIntro()};
+  document.getElementById('introFinish').onclick=()=>{introStage=7;showIntro()};
+  document.getElementById('introReplay').onclick=()=>{introStage=4;showIntro()};
  }else{
   app.innerHTML=`<section class="intro-card"><div class="backup-icon" aria-hidden="true">🗂️</div><h1>Your words belong to you.</h1><p>Your words are saved in your browser. No account needed.</p><div class="demo-clue"><h2>↓ Export words</h2><p>Save a backup or share your vocabulary.</p><hr><h2>↑ Import words</h2><p>Restore your vocabulary or move it to another device.</p></div><p class="notice">Clearing browser data may erase your words. Back up your vocabulary regularly in Settings.</p><button id="backupIntroFinish" class="primary">Let's get started</button></section>`;
   document.getElementById('backupIntroFinish').onclick=closeIntro;

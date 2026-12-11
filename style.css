@@ -26,3 +26,5 @@ main.intro{max-width:480px;padding:24px 18px calc(24px + env(safe-area-inset-bot
 .clue-types{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .clue-types button.selected-clue{background:#1768d2;color:white}
 #wordsLang,#statsLang{margin-bottom:14px}
+
+.brand-line{font-size:19px;font-weight:600;color:#805b20;line-height:1.5}.clue-examples{margin:16px 0}.clue-examples dt{font-weight:600;margin-top:12px}.clue-examples dd{margin:4px 0 0;padding-bottom:10px;border-bottom:1px solid #e8ebef;color:#525b69;line-height:1.45}
