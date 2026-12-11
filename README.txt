@@ -1,4 +1,4 @@
-Giraffe Learning Words web v12
+Giraffe Learning Words web v13
 Your words. Your way.
 Clue replaces Explanation in the interface. Clues can be definitions, translations, synonyms, associations or sentences with a missing word.
 New users see three onboarding screens, an informational clue examples screen and an isolated hesitate demo. Existing users can replay it in Settings > View introduction and demo. Demo data is never added to the personal word list.
